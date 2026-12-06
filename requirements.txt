@@ -1,0 +1,8 @@
+ukernel @ git+https://github.com/DmHoly/microkernel.git
+numpy
+scipy
+-e packages/photonics-materials
+-e packages/photonics-geometry
+-e packages/photonics-pwe
+-e packages/ukernel-photonics
+-e packages/ukernel-pwe

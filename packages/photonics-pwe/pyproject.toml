@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "photonics-pwe"
+version = "0.1.0"
+description = "Plane Wave Expansion solver for 2D photonic crystals (TE/TM band structures, fields, gaps, convergence)"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "photonics-geometry"]

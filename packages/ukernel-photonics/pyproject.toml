@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "ukernel-photonics"
+version = "0.1.0"
+description = "µKernel branch: Photonics (material registry service and shared UI components)"
+requires-python = ">=3.11"
+dependencies = ["ukernel>=1.0,<2", "photonics-materials"]
+[project.entry-points."ukernel.modules"]
+photonics = "uk_photonics:module"
+[tool.setuptools.package-data]
+uk_photonics = ["static/*", "static/**/*"]

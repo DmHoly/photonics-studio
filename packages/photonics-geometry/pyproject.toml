@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "photonics-geometry"
+version = "0.1.0"
+description = "Periodic 2D lattices, unit-cell motifs, Brillouin zones and analytic Fourier coefficients"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy"]

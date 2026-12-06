@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "ukernel-pwe"
+version = "0.1.0"
+description = "µKernel leaf: interactive 2D photonic crystal band structure explorer (PWE)"
+requires-python = ">=3.11"
+dependencies = ["ukernel>=1.0,<2", "ukernel-photonics", "photonics-pwe", "photonics-geometry", "photonics-materials"]
+[project.entry-points."ukernel.modules"]
+pwe = "uk_pwe:module"
+[tool.setuptools.package-data]
+uk_pwe = ["static/*", "static/**/*", "presets.json"]

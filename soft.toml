@@ -1,0 +1,14 @@
+# Photonics Studio: µKernel product configuration.
+# Run: ukernel run --config soft.toml
+[soft]
+name = "Photonics Studio"
+[plugins]
+enabled = ["photonics", "pwe"]
+[theme]
+brand = "#0F766E"
+brand_dark = "#2DD4BF"
+radius = "6px"
+[auth]
+enabled = false # Local use only; never expose this profile publicly.
+[storage]
+path = '.ukernel/studio.sqlite3'

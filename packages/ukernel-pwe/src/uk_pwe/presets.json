@@ -1,0 +1,80 @@
+[
+ {
+  "id": "gan-pillars-square",
+  "title": "GaN pillars in air, square lattice (demo A)",
+  "cell": {
+   "lattice": "square",
+   "motif": "pillars",
+   "radius": 0.2,
+   "material": "gan",
+   "medium": "air"
+  }
+ },
+ {
+  "id": "gan-pillars-triangular",
+  "title": "GaN pillars in air, triangular lattice (demo A)",
+  "cell": {
+   "lattice": "triangular",
+   "motif": "pillars",
+   "radius": 0.2,
+   "material": "gan",
+   "medium": "air"
+  }
+ },
+ {
+  "id": "gan-holes-triangular",
+  "title": "Air holes in GaN, triangular lattice (demo B)",
+  "cell": {
+   "lattice": "triangular",
+   "motif": "holes",
+   "radius": 0.4,
+   "material": "gan",
+   "medium": "air"
+  }
+ },
+ {
+  "id": "gan-holes-square",
+  "title": "Air holes in GaN, square lattice (demo B)",
+  "cell": {
+   "lattice": "square",
+   "motif": "holes",
+   "radius": 0.35,
+   "material": "gan",
+   "medium": "air"
+  }
+ },
+ {
+  "id": "si-rods-square",
+  "title": "Silicon rods in air, square lattice (textbook)",
+  "cell": {
+   "lattice": "square",
+   "motif": "pillars",
+   "radius": 0.2,
+   "material": "si",
+   "medium": "air"
+  }
+ },
+ {
+  "id": "alumina-rods",
+  "title": "Dielectric rods ε = 8.9, r = 0.2 a, square lattice (textbook)",
+  "cell": {
+   "lattice": "square",
+   "motif": "pillars",
+   "radius": 0.2,
+   "material": "si",
+   "medium": "air",
+   "eps_material": 8.9
+  }
+ },
+ {
+  "id": "si-holes-triangular",
+  "title": "Air holes in silicon, triangular lattice (textbook)",
+  "cell": {
+   "lattice": "triangular",
+   "motif": "holes",
+   "radius": 0.3,
+   "material": "si",
+   "medium": "air"
+  }
+ }
+]
