@@ -24,6 +24,10 @@ SCENES = [
     {"click": [(0.42, 0.5), (0.7, 0.4)], "target": ".rc svg.chart"},
     {"preset": "bragg-mirror", "hold": 3},
     {"preset": "sin-grating-silica", "hold": 3},
+    {"goto": "nanopillars", "hold": 3},
+    {"preset": "gan-pillars-hex", "hold": 3},
+    {"preset": "gan-membrane-holes", "hold": 3},
+    {"click": [(0.3, 0.5)], "target": ".np svg.chart"},
     {"goto": "pwe", "hold": 2},
 ]
 SIZE = (1100, 800)       # output frame size

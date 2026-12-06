@@ -8,3 +8,4 @@ scipy
 -e packages/ukernel-pwe
 -e packages/photonics-rcwa
 -e packages/ukernel-rcwa
+-e packages/ukernel-nanopillars

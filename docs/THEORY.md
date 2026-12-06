@@ -65,6 +65,14 @@ Assembly: each layer's modes are `U = W(f e^{iqz'} + b e^{−iq(z'−d')})`; mat
 
 Efficiencies: TE `|t_n|² Re(q_n)/Re(q_0)`; TM `Re(q_n/ε)` in place of `Re(q_n)`.
 
+## Vectorial 2D RCWA (phot_rcwa.rcwa2d)
+
+Same conventions; the lattice is any 2D lattice, `G = m1 b1 + m2 b2`, harmonics `|G| ≤ cutoff · 2π/√area`. With `u = (E_x, E_y)`, `h = η0 (H_x, H_y)`, `K_x, K_y = diag(k_t/k0)` and Laurent matrix `E = [ε]`, eliminating `E_z`, `H_z` (with `E_z = [ε]⁻¹ (K_y h_x − K_x h_y)`, the inverse rule for the normal component):
+
+`u' = i A h`,  `h' = i B u`,  `A = [[K_x E⁻¹ K_y, I − K_x E⁻¹ K_x], [−(I − K_y E⁻¹ K_y), −K_y E⁻¹ K_x]]`,  `B = [[−K_x K_y, −(E − K_x²)], [E − K_y², K_y K_x]]`.
+
+Modes: eigenvectors `W` of `A B` (eigenvalues `q²`), `V = A⁻¹ W q`. Interfaces and layers are assembled with the same scattering matrices as in 1D. Homogeneous layers use plane-wave modes directly (`W = I`) so that polarisation is not mixed by degenerate eigenvectors. Incident wave: `E_t = s ŝ + p cosθ (cosφ, sinφ)` with `ŝ = (−sinφ, cosφ)`. Per-order efficiency: `Re(E_x h_y* − E_y h_x*)` over the incident flux. The Fourier factorisation is Laurent for the tangential products (as grcwa); the normal-vector rules of Schuster and of Popov–Nevière, which accelerate convergence for curved interfaces, are not implemented.
+
 ## References
 
 - Joannopoulos, Johnson, Winn, Meade, *Photonic Crystals: Molding the Flow of Light*, 2nd ed., Princeton (2008).

@@ -60,6 +60,9 @@ with sync_playwright() as p:
     box = pg.locator(".rc svg.chart").first.bounding_box()
     pg.mouse.click(box["x"] + 0.42 * box["width"], box["y"] + 0.5 * box["height"]); pg.wait_for_timeout(2500)
     pg.screenshot(path=str(OUT / "screenshot-rcwa.png"), clip={"x": 255, "y": 60, "width": 1425, "height": 1000})
+    pg.goto(BASE + "nanopillars"); pg.reload(); pg.wait_for_timeout(2500)
+    pg.select_option("select >> nth=0", value="gan-membrane-holes"); pg.wait_for_timeout(3500)
+    pg.screenshot(path=str(OUT / "screenshot-nanopillars.png"), clip={"x": 255, "y": 60, "width": 1425, "height": 1000})
     b.close()
 
 pal = [f.quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE) for f in frames]

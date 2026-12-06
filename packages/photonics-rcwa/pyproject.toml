@@ -6,4 +6,4 @@ name = "photonics-rcwa"
 version = "0.1.0"
 description = "Rigorous Coupled Wave Analysis (Fourier modal method) for 1D gratings and multilayers, scattering-matrix assembly"
 requires-python = ">=3.11"
-dependencies = ["numpy", "scipy"]
+dependencies = ["numpy", "scipy", "photonics-geometry"]

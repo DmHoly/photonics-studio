@@ -1,0 +1,142 @@
+[
+ {
+  "id": "gan-pillars-sapphire",
+  "title": "GaN nanopillars on sapphire, square lattice (demo D)",
+  "spec": {
+   "lattice": "square",
+   "period": 400,
+   "radius": 100,
+   "height": 500,
+   "pillar_material": "gan",
+   "medium": "air",
+   "substrate": "sapphire",
+   "pol": "unpolarized",
+   "theta": 0,
+   "phi": 0,
+   "wavelength": 450,
+   "sweep": {
+    "min": 350,
+    "max": 800,
+    "n": 60
+   },
+   "cutoff": 4.5
+  }
+ },
+ {
+  "id": "gan-pillars-hex",
+  "title": "GaN nanopillars on sapphire, triangular lattice (demo D)",
+  "spec": {
+   "lattice": "triangular",
+   "period": 350,
+   "radius": 90,
+   "height": 600,
+   "pillar_material": "gan",
+   "medium": "air",
+   "substrate": "sapphire",
+   "pol": "unpolarized",
+   "theta": 0,
+   "phi": 0,
+   "wavelength": 450,
+   "sweep": {
+    "min": 350,
+    "max": 800,
+    "n": 60
+   },
+   "cutoff": 4.5
+  }
+ },
+ {
+  "id": "gan-pillars-oblique",
+  "title": "GaN nanopillars, oblique incidence (conical, \u03c6 = 30\u00b0)",
+  "spec": {
+   "lattice": "square",
+   "period": 400,
+   "radius": 120,
+   "height": 400,
+   "pillar_material": "gan",
+   "medium": "air",
+   "substrate": "sapphire",
+   "pol": "p",
+   "theta": 35,
+   "phi": 30,
+   "wavelength": 500,
+   "sweep": {
+    "min": 350,
+    "max": 800,
+    "n": 60
+   },
+   "cutoff": 4.5
+  }
+ },
+ {
+  "id": "sin-pillars-silica",
+  "title": "SiN nanopillars on silica (antireflection-type array)",
+  "spec": {
+   "lattice": "square",
+   "period": 300,
+   "radius": 80,
+   "height": 250,
+   "pillar_material": "sin",
+   "medium": "air",
+   "substrate": "sio2",
+   "pol": "unpolarized",
+   "theta": 0,
+   "phi": 0,
+   "wavelength": 550,
+   "sweep": {
+    "min": 400,
+    "max": 900,
+    "n": 60
+   },
+   "cutoff": 4.5
+  }
+ },
+ {
+  "id": "gan-membrane-holes",
+  "title": "GaN membrane with air holes, triangular lattice (demo C)",
+  "spec": {
+   "lattice": "triangular",
+   "motif": "holes",
+   "period": 300,
+   "radius": 80,
+   "height": 130,
+   "pillar_material": "gan",
+   "medium": "air",
+   "substrate": "air",
+   "pol": "unpolarized",
+   "theta": 0,
+   "phi": 0,
+   "wavelength": 450,
+   "sweep": {
+    "min": 350,
+    "max": 800,
+    "n": 80
+   },
+   "cutoff": 4.5
+  }
+ },
+ {
+  "id": "gan-membrane-thickness",
+  "title": "GaN membrane, square hole lattice, oblique incidence",
+  "spec": {
+   "lattice": "square",
+   "motif": "holes",
+   "period": 350,
+   "radius": 90,
+   "height": 200,
+   "pillar_material": "gan",
+   "medium": "air",
+   "substrate": "air",
+   "pol": "p",
+   "theta": 20,
+   "phi": 0,
+   "wavelength": 500,
+   "sweep": {
+    "min": 350,
+    "max": 800,
+    "n": 80
+   },
+   "cutoff": 4.5
+  }
+ }
+]

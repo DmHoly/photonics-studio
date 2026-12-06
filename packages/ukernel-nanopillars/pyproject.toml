@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "ukernel-nanopillars"
+version = "0.1.0"
+description = "µKernel leaf: nanopillar array explorer (2D vectorial RCWA): spectra, diffraction orders, field slices"
+requires-python = ">=3.11"
+dependencies = ["ukernel>=1.0,<2", "ukernel-photonics", "photonics-rcwa", "photonics-geometry", "photonics-materials"]
+[project.entry-points."ukernel.modules"]
+nanopillars = "uk_nanopillars:module"
+[tool.setuptools.package-data]
+uk_nanopillars = ["static/*", "static/**/*", "presets.json"]
