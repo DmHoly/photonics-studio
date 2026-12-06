@@ -63,6 +63,8 @@ with sync_playwright() as p:
     pg.goto(BASE + "nanopillars"); pg.reload(); pg.wait_for_timeout(2500)
     pg.select_option("select >> nth=0", value="gan-membrane-holes"); pg.wait_for_timeout(3500)
     pg.screenshot(path=str(OUT / "screenshot-nanopillars.png"), clip={"x": 255, "y": 60, "width": 1425, "height": 1000})
+    pg.goto(BASE + "pwe3d"); pg.reload(); pg.wait_for_timeout(5000)
+    pg.screenshot(path=str(OUT / "screenshot-pwe3d.png"), clip={"x": 255, "y": 60, "width": 1425, "height": 1000})
     b.close()
 
 pal = [f.quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE) for f in frames]

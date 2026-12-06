@@ -20,6 +20,12 @@ An interactive computational-photonics workbench. The first deliverable is a **p
 
 ![Gaps over the irreducible Brillouin zone](docs/media/screenshot-gaps.png)
 
+### 3D photonic crystals (vectorial PWE)
+
+Transverse-basis 3D plane-wave solver for spheres on simple cubic, fcc, bcc and diamond lattices, with band structure, path gaps and |H|² slices. Validated against MPB: the fcc inverse opal agrees to under 1 %, but sphere cases on simple cubic and diamond differ by 4 to 11 % at the largest cutoff run and the diamond gap edges are **not converged** ([`validation/REPORT_PWE3D.md`](validation/REPORT_PWE3D.md)). Gaps are path gaps only.
+
+![3D band structure of diamond-lattice spheres](docs/media/screenshot-pwe3d.png)
+
 ### RCWA 2D: pillar arrays and perforated membranes
 
 A vectorial 2D RCWA solver for structures periodic in x and y and stratified along z: any 2D lattice, circular or rectangular inclusions, oblique and **conical** incidence, arbitrary (complex) polarisation, per-order efficiencies, and field slices through the layer. The app covers GaN **nanopillars on a substrate** and **membranes with through holes** (finite thickness).
@@ -82,11 +88,13 @@ packages/
 ├── photonics-materials   material registry (constant / dispersive / absorbing, ε tensors)
 ├── photonics-geometry    lattices, Brillouin zone, k-paths, analytic + FFT Fourier coefficients
 ├── photonics-pwe         PWE solver, gaps, fields, convergence  (NumPy/SciPy only)
+├── photonics-pwe3d       vectorial 3D PWE (NumPy/SciPy only)
 ├── photonics-rcwa        RCWA / Fourier modal method, 1D and vectorial 2D, scattering matrices (NumPy/SciPy only)
 ├── ukernel-photonics     web branch: materials service, shared plot components, KaTeX
 ├── ukernel-pwe           web leaf: band-structure explorer (API + UI)
 ├── ukernel-rcwa          web leaf: grating / multilayer explorer (API + UI)
-└── ukernel-nanopillars   web leaf: pillar and hole array explorer, 2D RCWA (API + UI)
+├── ukernel-nanopillars   web leaf: pillar and hole array explorer, 2D RCWA (API + UI)
+└── ukernel-pwe3d         web leaf: 3D photonic crystal explorer (API + UI)
 validation/               benchmarks, MPB reference run, generated report
 docs/THEORY.md            conventions, equations, numerical choices, references
 ```
@@ -107,7 +115,7 @@ The library packages know nothing about the web layer.
 | 2D PWE, MPB validation, interactive band explorer, field reconstruction | **done** (TE converges slowly; see Validation) |
 | 1D RCWA with scattering-matrix assembly, validated vs Airy and grcwa | **done** |
 | 2D vectorial RCWA (conical incidence, arbitrary polarisation, field slices) | **done** (Laurent rule only; normal-vector factorisation not implemented) |
-| 3D PWE | planned |
+| 3D PWE (vectorial, transverse basis) | **done**, convergence caveat vs MPB for spheres |
 | GaN demonstrators A, B (band structures), C (membrane), D (nanopillars) | **done** (C and D as presets of the pillar/hole explorer) |
 | Demonstrator E, light extraction (needs internal dipole sources or reciprocity, not plane-wave transmission) | planned |
 

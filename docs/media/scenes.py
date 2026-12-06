@@ -28,6 +28,7 @@ SCENES = [
     {"preset": "gan-pillars-hex", "hold": 3},
     {"preset": "gan-membrane-holes", "hold": 3},
     {"click": [(0.3, 0.5)], "target": ".np svg.chart"},
+    {"goto": "pwe3d", "hold": 4},
     {"goto": "pwe", "hold": 2},
 ]
 SIZE = (1100, 800)       # output frame size

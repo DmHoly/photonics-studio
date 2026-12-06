@@ -3,7 +3,7 @@
 [soft]
 name = "Photonics Studio"
 [plugins]
-enabled = ["photonics", "pwe", "rcwa", "nanopillars"]
+enabled = ["photonics", "pwe", "rcwa", "nanopillars", "pwe3d"]
 [theme]
 brand = "#0F766E"
 brand_dark = "#2DD4BF"

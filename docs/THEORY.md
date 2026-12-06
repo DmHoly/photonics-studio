@@ -65,6 +65,10 @@ Assembly: each layer's modes are `U = W(f e^{iqz'} + b e^{−iq(z'−d')})`; mat
 
 Efficiencies: TE `|t_n|² Re(q_n)/Re(q_0)`; TM `Re(q_n/ε)` in place of `Re(q_n)`.
 
+## Vectorial 3D PWE (phot_pwe3d)
+
+Magnetic-field formulation on a transverse basis: `H = Σ h_{G,l} e_l(G) exp(i(k+G)·r)`, `e_l ⊥ k+G` real orthonormal, so `∇·H = 0` holds exactly. With `q_l(G) = (k+G) × e_l(G)` the problem is the Hermitian matrix `M = η_{G−G'} q_l(G)·q_l'(G')` with `η` the Toeplitz matrix of `1/ε` (inverse of the `ε` Toeplitz matrix by default). Sphere form factor `3(sin x − x cos x)/x³`, `x = |G|R`; the cutoff is spherical in `|G|`. Frequencies are `a/λ` with `a` the cubic lattice constant. Convergence for sharp spheres is slow; see `validation/REPORT_PWE3D.md`.
+
 ## Vectorial 2D RCWA (phot_rcwa.rcwa2d)
 
 Same conventions; the lattice is any 2D lattice, `G = m1 b1 + m2 b2`, harmonics `|G| ≤ cutoff · 2π/√area`. With `u = (E_x, E_y)`, `h = η0 (H_x, H_y)`, `K_x, K_y = diag(k_t/k0)` and Laurent matrix `E = [ε]`, eliminating `E_z`, `H_z` (with `E_z = [ε]⁻¹ (K_y h_x − K_x h_y)`, the inverse rule for the normal component):

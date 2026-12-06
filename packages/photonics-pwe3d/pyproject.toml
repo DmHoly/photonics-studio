@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "photonics-pwe3d"
+version = "0.1.0"
+description = "Vectorial 3D Plane Wave Expansion: transverse basis, SC/FCC/BCC/diamond lattices, band structures, fields"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "photonics-pwe"]

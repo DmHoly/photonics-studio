@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "ukernel-pwe3d"
+version = "0.1.0"
+description = "µKernel leaf: 3D photonic crystal band structure explorer (vectorial 3D PWE)"
+requires-python = ">=3.11"
+dependencies = ["ukernel>=1.0,<2", "ukernel-photonics", "photonics-pwe", "photonics-pwe3d"]
+[project.entry-points."ukernel.modules"]
+pwe3d = "uk_pwe3d:module"
+[tool.setuptools.package-data]
+uk_pwe3d = ["static/*", "static/**/*", "presets.json"]

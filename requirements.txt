@@ -9,3 +9,5 @@ scipy
 -e packages/photonics-rcwa
 -e packages/ukernel-rcwa
 -e packages/ukernel-nanopillars
+-e packages/photonics-pwe3d
+-e packages/ukernel-pwe3d
