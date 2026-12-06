@@ -142,6 +142,18 @@ if mpb_file.exists():
     axs[0, 0].legend(fontsize=7); fig.tight_layout(); fig.savefig(HERE / "figures" / "mpb_comparison.png", dpi=130); plt.close(fig)
 R["mpb"] = cmp_
 
+# 6b -------------------------------------------------------------- TE: does the PWE converge towards MPB?
+te_conv = None
+if cmp_:
+    cs = next(c for c in CASES if c["id"] == "tri-holes-eps12-r0.40")
+    cl = cell_of(cs); rc = ref["cases"][cs["id"]]; ik = len(rc["k_frac"]) // 2
+    kc = cl.lattice.frac_to_cart_k(np.array(rc["k_frac"][ik])); m = np.array(rc["TE"]["freq"][ik])
+    te_conv = {"case": cs["id"], "k_frac": rc["k_frac"][ik], "rows": []}
+    for h in (6, 10, 14, 20, 28):
+        pw = PWE(cl, h); t0 = time.perf_counter(); f = pw.solve(kc, "TE", N_BANDS).freq[0]
+        te_conv["rows"].append({"harmonics": h, "n_plane_waves": pw.gset.n, "max_rel": float(np.max(np.abs(f - m) / m)), "seconds": time.perf_counter() - t0})
+R["te_vs_mpb"] = te_conv
+
 (HERE / "results" / "validation.json").write_text(json.dumps(R, indent=1))
 
 # ---------------------------------------------------------------- Markdown report
@@ -170,7 +182,11 @@ if cmp_:
             for h in (6, 10, 14):
                 r = e[pol][h]
                 L.append(f"| {cid} | {pol} | {h} | {r['n_plane_waves']} | {r['max_rel']:.2e} | {r['median_rel']:.2e} | {1000 * r['seconds']:.0f} ms | {e[pol]['mpb_seconds']:.1f} s |")
-    L += ["", "**Reading.** TM (scalar Laplacian, continuous field) agrees with MPB to about 1e-4. TE differs by 0.3 to 1.2 % and the gap shrinks only slowly with the cutoff: the Fourier-space TE operator with a discontinuous 1/ε converges slowly, and MPB uses a different treatment (subpixel-smoothed ε tensor on a grid). This solver's TE frequencies are therefore trustworthy to roughly 1 % at the default cutoffs, not to 1e-4; improving the TE interface treatment (normal-vector / tensor smoothing) is an open item. MPB is asked for 4 extra bands and only the first 6 are compared, because MPB was observed to skip an eigenvalue among the last requested bands."]
+    if te_conv:
+        L += ["", f"### TE convergence towards MPB (`{te_conv['case']}`, k = ({te_conv['k_frac'][0]:.3f}, {te_conv['k_frac'][1]:.3f}), 6 bands)", "", "| cutoff | N | max rel. diff vs MPB | time |", "|---|---|---|---|"]
+        L += [f"| {r['harmonics']} | {r['n_plane_waves']} | {r['max_rel']:.1e} | {r['seconds']:.1f} s |" for r in te_conv["rows"]]
+        L += ["", "The difference decreases monotonically with the number of plane waves: the TE gap to MPB is truncation error of the inverse rule (roughly N^-1/2), not a bias. MPB itself works on a 64 x 64 grid, i.e. about 4000 plane waves."]
+    L += ["", "**Reading.** TM (scalar Laplacian, continuous field) agrees with MPB to about 1e-4. TE differs by 0.3 to 1.2 % and the gap shrinks only slowly with the cutoff: the Fourier-space TE operator with a discontinuous 1/ε converges slowly, and MPB uses a different treatment (subpixel-smoothed ε tensor on a grid). TE frequencies are therefore trustworthy to roughly 1 % at the default cutoffs, not to 1e-4. A sub-pixel-smoothed inverse-permittivity tensor (built from the interface normal) was tried and converged more slowly than the inverse rule, so it was not kept; a better TE treatment remains an open item. MPB is asked for 4 extra bands and only the first 6 are compared, because MPB was observed to skip an eigenvalue among the last requested bands."]
 else:
     L += ["Not run: `validation/results/mpb_reference.json` is missing (run `validation/mpb_reference.py` with an MPB-enabled Python)."]
 L += ["", "## Not yet validated", "", "- Time-domain comparison with Meep and RCWA comparisons (S4, grcwa): the corresponding solvers are not implemented yet.", "- Field maps are checked for normalisation and orthonormality, not against a reference code."]

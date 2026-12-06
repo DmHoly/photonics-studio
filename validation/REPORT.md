@@ -47,7 +47,7 @@ Fill 0.4, ε = 12.0 / 2.0, normal incidence, 3 wave vectors, first 4 exact roots
 |---|---|---|
 | 2 | 2.21e-02 | 1 ms |
 | 4 | 5.79e-03 | 4 ms |
-| 8 | 7.90e-04 | 52 ms |
+| 8 | 7.90e-04 | 56 ms |
 
 Largest eigenfrequency difference analytic vs FFT (both polarisations, 6 bands): 1.06e-04
 
@@ -63,9 +63,9 @@ Largest eigenfrequency difference analytic vs FFT (both polarisations, 6 bands):
 
 ![convergence](figures/convergence.png)
 
-- `square-rods-eps8.9-r0.20` (TM): N from 13 to 613; error at N = 317 is 2.7e-04 (worst of 6 bands); solve time at N_max 39 ms.
-- `tri-holes-eps12-r0.40` (TE): N from 19 to 721; error at N = 367 is 1.7e-03 (worst of 6 bands); solve time at N_max 176 ms.
-- `tri-gan-rods-eps5.76-r0.20` (TM): N from 19 to 721; error at N = 367 is 5.4e-05 (worst of 6 bands); solve time at N_max 62 ms.
+- `square-rods-eps8.9-r0.20` (TM): N from 13 to 613; error at N = 317 is 2.7e-04 (worst of 6 bands); solve time at N_max 44 ms.
+- `tri-holes-eps12-r0.40` (TE): N from 19 to 721; error at N = 367 is 1.7e-03 (worst of 6 bands); solve time at N_max 189 ms.
+- `tri-gan-rods-eps5.76-r0.20` (TM): N from 19 to 721; error at N = 367 is 5.4e-05 (worst of 6 bands); solve time at N_max 57 ms.
 - `rect1.4-holes-eps11.4-r0.30` (TE): N from 11 to 437; error at N = 227 is 1.1e-03 (worst of 6 bands); solve time at N_max 153 ms.
 
 ## 6. Comparison with MPB
@@ -76,32 +76,44 @@ MPB (Python interface, resolution 64, tolerance 1e-9) run by `validation/mpb_ref
 
 | case | pol | cutoff | N | max rel. diff | median rel. diff | PWE time | MPB time |
 |---|---|---|---|---|---|---|---|
-| square-rods-eps8.9-r0.20 | TM | 6 | 113 | 3.40e-03 | 5.14e-04 | 45 ms | 1.9 s |
-| square-rods-eps8.9-r0.20 | TM | 10 | 317 | 2.50e-04 | 7.88e-05 | 428 ms | 1.9 s |
-| square-rods-eps8.9-r0.20 | TM | 14 | 613 | 3.31e-04 | 1.25e-04 | 1200 ms | 1.9 s |
-| square-rods-eps8.9-r0.20 | TE | 6 | 113 | 2.80e-02 | 1.07e-02 | 138 ms | 4.5 s |
-| square-rods-eps8.9-r0.20 | TE | 10 | 317 | 1.75e-02 | 6.83e-03 | 506 ms | 4.5 s |
-| square-rods-eps8.9-r0.20 | TE | 14 | 613 | 1.20e-02 | 4.87e-03 | 1190 ms | 4.5 s |
-| tri-holes-eps12-r0.40 | TM | 6 | 127 | 6.12e-04 | 1.36e-04 | 57 ms | 3.2 s |
-| tri-holes-eps12-r0.40 | TM | 10 | 367 | 2.47e-04 | 1.01e-04 | 604 ms | 3.2 s |
-| tri-holes-eps12-r0.40 | TM | 14 | 721 | 2.85e-04 | 1.28e-04 | 1665 ms | 3.2 s |
-| tri-holes-eps12-r0.40 | TE | 6 | 127 | 1.28e-02 | 9.30e-03 | 157 ms | 3.7 s |
-| tri-holes-eps12-r0.40 | TE | 10 | 367 | 8.22e-03 | 5.88e-03 | 659 ms | 3.7 s |
-| tri-holes-eps12-r0.40 | TE | 14 | 721 | 6.15e-03 | 4.47e-03 | 1533 ms | 3.7 s |
-| tri-gan-rods-eps5.76-r0.20 | TM | 6 | 127 | 1.26e-03 | 1.80e-04 | 57 ms | 2.0 s |
-| tri-gan-rods-eps5.76-r0.20 | TM | 10 | 367 | 2.93e-04 | 9.79e-05 | 590 ms | 2.0 s |
-| tri-gan-rods-eps5.76-r0.20 | TM | 14 | 721 | 3.21e-04 | 9.86e-05 | 1660 ms | 2.0 s |
-| tri-gan-rods-eps5.76-r0.20 | TE | 6 | 127 | 1.70e-02 | 8.80e-03 | 171 ms | 2.9 s |
-| tri-gan-rods-eps5.76-r0.20 | TE | 10 | 367 | 1.01e-02 | 5.28e-03 | 655 ms | 2.9 s |
-| tri-gan-rods-eps5.76-r0.20 | TE | 14 | 721 | 7.30e-03 | 3.83e-03 | 1468 ms | 2.9 s |
-| rect1.4-holes-eps11.4-r0.30 | TM | 6 | 85 | 6.41e-04 | 4.16e-05 | 36 ms | 7.7 s |
-| rect1.4-holes-eps11.4-r0.30 | TM | 10 | 227 | 1.53e-04 | 1.64e-05 | 329 ms | 7.7 s |
-| rect1.4-holes-eps11.4-r0.30 | TM | 14 | 437 | 7.92e-05 | 2.47e-05 | 979 ms | 7.7 s |
-| rect1.4-holes-eps11.4-r0.30 | TE | 6 | 85 | 6.50e-03 | 2.94e-03 | 29 ms | 11.5 s |
+| square-rods-eps8.9-r0.20 | TM | 6 | 113 | 3.40e-03 | 5.14e-04 | 47 ms | 1.9 s |
+| square-rods-eps8.9-r0.20 | TM | 10 | 317 | 2.50e-04 | 7.88e-05 | 466 ms | 1.9 s |
+| square-rods-eps8.9-r0.20 | TM | 14 | 613 | 3.31e-04 | 1.25e-04 | 1377 ms | 1.9 s |
+| square-rods-eps8.9-r0.20 | TE | 6 | 113 | 2.80e-02 | 1.07e-02 | 165 ms | 4.5 s |
+| square-rods-eps8.9-r0.20 | TE | 10 | 317 | 1.75e-02 | 6.83e-03 | 539 ms | 4.5 s |
+| square-rods-eps8.9-r0.20 | TE | 14 | 613 | 1.20e-02 | 4.87e-03 | 1275 ms | 4.5 s |
+| tri-holes-eps12-r0.40 | TM | 6 | 127 | 6.12e-04 | 1.36e-04 | 63 ms | 3.2 s |
+| tri-holes-eps12-r0.40 | TM | 10 | 367 | 2.47e-04 | 1.01e-04 | 682 ms | 3.2 s |
+| tri-holes-eps12-r0.40 | TM | 14 | 721 | 2.85e-04 | 1.28e-04 | 1808 ms | 3.2 s |
+| tri-holes-eps12-r0.40 | TE | 6 | 127 | 1.28e-02 | 9.30e-03 | 172 ms | 3.7 s |
+| tri-holes-eps12-r0.40 | TE | 10 | 367 | 8.22e-03 | 5.88e-03 | 721 ms | 3.7 s |
+| tri-holes-eps12-r0.40 | TE | 14 | 721 | 6.15e-03 | 4.47e-03 | 1604 ms | 3.7 s |
+| tri-gan-rods-eps5.76-r0.20 | TM | 6 | 127 | 1.26e-03 | 1.80e-04 | 62 ms | 2.0 s |
+| tri-gan-rods-eps5.76-r0.20 | TM | 10 | 367 | 2.93e-04 | 9.79e-05 | 762 ms | 2.0 s |
+| tri-gan-rods-eps5.76-r0.20 | TM | 14 | 721 | 3.21e-04 | 9.86e-05 | 1908 ms | 2.0 s |
+| tri-gan-rods-eps5.76-r0.20 | TE | 6 | 127 | 1.70e-02 | 8.80e-03 | 176 ms | 2.9 s |
+| tri-gan-rods-eps5.76-r0.20 | TE | 10 | 367 | 1.01e-02 | 5.28e-03 | 729 ms | 2.9 s |
+| tri-gan-rods-eps5.76-r0.20 | TE | 14 | 721 | 7.30e-03 | 3.83e-03 | 1682 ms | 2.9 s |
+| rect1.4-holes-eps11.4-r0.30 | TM | 6 | 85 | 6.41e-04 | 4.16e-05 | 53 ms | 7.7 s |
+| rect1.4-holes-eps11.4-r0.30 | TM | 10 | 227 | 1.53e-04 | 1.64e-05 | 361 ms | 7.7 s |
+| rect1.4-holes-eps11.4-r0.30 | TM | 14 | 437 | 7.92e-05 | 2.47e-05 | 1036 ms | 7.7 s |
+| rect1.4-holes-eps11.4-r0.30 | TE | 6 | 85 | 6.50e-03 | 2.94e-03 | 28 ms | 11.5 s |
 | rect1.4-holes-eps11.4-r0.30 | TE | 10 | 227 | 3.91e-03 | 1.80e-03 | 357 ms | 11.5 s |
-| rect1.4-holes-eps11.4-r0.30 | TE | 14 | 437 | 2.82e-03 | 1.30e-03 | 967 ms | 11.5 s |
+| rect1.4-holes-eps11.4-r0.30 | TE | 14 | 437 | 2.82e-03 | 1.30e-03 | 1226 ms | 11.5 s |
 
-**Reading.** TM (scalar Laplacian, continuous field) agrees with MPB to about 1e-4. TE differs by 0.3 to 1.2 % and the gap shrinks only slowly with the cutoff: the Fourier-space TE operator with a discontinuous 1/ε converges slowly, and MPB uses a different treatment (subpixel-smoothed ε tensor on a grid). This solver's TE frequencies are therefore trustworthy to roughly 1 % at the default cutoffs, not to 1e-4; improving the TE interface treatment (normal-vector / tensor smoothing) is an open item. MPB is asked for 4 extra bands and only the first 6 are compared, because MPB was observed to skip an eigenvalue among the last requested bands.
+### TE convergence towards MPB (`tri-holes-eps12-r0.40`, k = (0.583, 0.167), 6 bands)
+
+| cutoff | N | max rel. diff vs MPB | time |
+|---|---|---|---|
+| 6 | 127 | 1.1e-02 | 0.0 s |
+| 10 | 367 | 6.6e-03 | 0.2 s |
+| 14 | 721 | 4.9e-03 | 0.2 s |
+| 20 | 1459 | 3.6e-03 | 0.4 s |
+| 28 | 2857 | 3.0e-03 | 2.2 s |
+
+The difference decreases monotonically with the number of plane waves: the TE gap to MPB is truncation error of the inverse rule (roughly N^-1/2), not a bias. MPB itself works on a 64 x 64 grid, i.e. about 4000 plane waves.
+
+**Reading.** TM (scalar Laplacian, continuous field) agrees with MPB to about 1e-4. TE differs by 0.3 to 1.2 % and the gap shrinks only slowly with the cutoff: the Fourier-space TE operator with a discontinuous 1/ε converges slowly, and MPB uses a different treatment (subpixel-smoothed ε tensor on a grid). TE frequencies are therefore trustworthy to roughly 1 % at the default cutoffs, not to 1e-4. A sub-pixel-smoothed inverse-permittivity tensor (built from the interface normal) was tried and converged more slowly than the inverse rule, so it was not kept; a better TE treatment remains an open item. MPB is asked for 4 extra bands and only the first 6 are compared, because MPB was observed to skip an eigenvalue among the last requested bands.
 
 ## Not yet validated
 

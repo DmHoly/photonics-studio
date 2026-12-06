@@ -32,7 +32,7 @@ In TE the product `ε⁻¹ ∇H_z` multiplies two functions that are discontinuo
 - `inverse` (default): `η = [ε_{G−G'}]⁻¹`, the inverse of the permittivity Toeplitz matrix (Ho, Chan, Soukoulis 1990; Li 1996 inverse rule).
 - `laurent`: `η_{G−G'}` = Fourier coefficients of `1/ε`.
 
-`validation/REPORT.md` section 2 measures both against an exact multilayer: the inverse rule reaches 5e-5 at cutoff 16, the Laurent rule stays at 1.6e-2. For curved interfaces the inverse rule is still not optimal (see the MPB comparison: TE agrees to about 1 % only). A normal-vector (tensor) formulation is the known remedy and is not implemented yet.
+`validation/REPORT.md` section 2 measures both against an exact multilayer: the inverse rule reaches 5e-5 at cutoff 16, the Laurent rule stays at 1.6e-2. For curved interfaces the inverse rule converges slowly (about N^-1/2 towards MPB, see the MPB section of the report), so TE agrees to about 1 % at default cutoffs. A sub-pixel-smoothed inverse-permittivity tensor built from the interface normal was implemented and measured: it converged more slowly, so it was removed.
 
 ## Gaps
 
