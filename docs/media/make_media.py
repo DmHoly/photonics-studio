@@ -13,7 +13,8 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).parent))
 from scenes import FRAME_MS, SCENES, SIZE  # noqa: E402
 
-URL = "http://127.0.0.1:8765/#pwe"
+BASE = "http://127.0.0.1:8765/#"
+URL = BASE + "pwe"
 OUT = Path(__file__).parent
 frames: list[Image.Image] = []
 
@@ -28,7 +29,10 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1680, "height": 1060})
     pg.goto(URL); pg.wait_for_timeout(2500)
     for sc in SCENES:
-        if "preset" in sc:
+        if "goto" in sc:
+            pg.goto(BASE + sc["goto"]); pg.reload(); pg.wait_for_timeout(2500)
+            for _ in range(sc.get("hold", 1)): grab(pg)
+        elif "preset" in sc:
             pg.select_option("select >> nth=0", value=sc["preset"]); pg.wait_for_timeout(1800)
             for _ in range(sc.get("hold", 2)): grab(pg)
         elif "sweep" in sc:
@@ -38,7 +42,7 @@ with sync_playwright() as p:
                 pg.wait_for_timeout(1100)
                 for _ in range(sc.get("hold", 1)): grab(pg)
         elif "click" in sc:
-            box = pg.locator("svg.pwe-band").bounding_box()
+            box = pg.locator(sc.get("target", "svg.pwe-band")).first.bounding_box()
             for fx, fy in sc["click"]:
                 pg.mouse.click(box["x"] + fx * box["width"], box["y"] + fy * box["height"]); pg.wait_for_timeout(1200); grab(pg)
         elif "tab" in sc:
@@ -51,6 +55,11 @@ with sync_playwright() as p:
     pg.screenshot(path=str(OUT / "screenshot-bands.png"), clip={"x": 255, "y": 60, "width": 1425, "height": 1000})
     pg.click("button[data-key=zone]"); pg.wait_for_timeout(4500)
     pg.screenshot(path=str(OUT / "screenshot-gaps.png"), clip={"x": 255, "y": 60, "width": 1425, "height": 1000})
+    pg.goto(BASE + "rcwa"); pg.reload(); pg.wait_for_timeout(2500)
+    pg.select_option("select >> nth=0", value="gan-grating-slab"); pg.wait_for_timeout(2500)
+    box = pg.locator(".rc svg.chart").first.bounding_box()
+    pg.mouse.click(box["x"] + 0.42 * box["width"], box["y"] + 0.5 * box["height"]); pg.wait_for_timeout(2500)
+    pg.screenshot(path=str(OUT / "screenshot-rcwa.png"), clip={"x": 255, "y": 60, "width": 1425, "height": 1000})
     b.close()
 
 pal = [f.quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE) for f in frames]

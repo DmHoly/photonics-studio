@@ -50,9 +50,27 @@ Relative width: `Δω/ω_mid = (ω_hi − ω_lo) / ((ω_hi + ω_lo)/2)`.
 
 `phot_materials` holds constant-index entries flagged `approximate` (indicative values, not validated optical data), with hooks for dispersive laws and diagonal permittivity tensors. The 2D PWE solver is lossless and isotropic, so it uses the real part of ε only.
 
+## RCWA 1D (photonics-rcwa)
+
+Conventions: period `Λ` along x, layers stacked along z (z increases from superstrate to substrate), grooves along y, `exp(−iωt)`, incidence in the xz plane, `k0 = 2π/λ`, `z' = k0 z`, Floquet orders `kx_n/k0 = n1 sinθ − nλ/Λ`.
+
+| | unknowns | layer eigenproblem | `V` |
+|---|---|---|---|
+| TE | `U = E_y`, `V = dU/dz'` | `([ε] − Kx²) W = W q²` | `V1 = i W q` |
+| TM (Li) | `U = H_y`, `V = E_x` | `[1/ε]⁻¹ (I − Kx [ε]⁻¹ Kx) W = W q²` | `V1 = [1/ε] W q` |
+
+Derivation of TM: `dU/dz' = i D V`, `dV/dz' = i (I − Kx G Kx) U` with `D = [1/ε]⁻¹`, `G = [ε]⁻¹` (Li's inverse rule: `D_x = ε E_x` and `E_z = D_z/ε` are products of two functions discontinuous across the vertical walls whose product is continuous). `factorization="naive"` uses `D = [ε]`, `G = [1/ε]` and `"grcwa"` uses `D = [ε]`, `G = [ε]⁻¹` (what grcwa implements).
+
+Assembly: each layer's modes are `U = W(f e^{iqz'} + b e^{−iq(z'−d')})`; matching `U` and `V` gives an interface scattering matrix; layers add `diag(e^{iqd'})` with `Im q ≥ 0`; matrices are chained with the Redheffer star product. A Wood anomaly (`q = 0`) is regularised with `|q| ≥ 10⁻⁹`. Internal fields solve all amplitudes together (forward amplitude at each layer top, backward at each bottom); the incident and substrate boundary data are set exactly to avoid amplifying round-off in evanescent orders.
+
+Efficiencies: TE `|t_n|² Re(q_n)/Re(q_0)`; TM `Re(q_n/ε)` in place of `Re(q_n)`.
+
 ## References
 
 - Joannopoulos, Johnson, Winn, Meade, *Photonic Crystals: Molding the Flow of Light*, 2nd ed., Princeton (2008).
 - K. M. Ho, C. T. Chan, C. M. Soukoulis, *Existence of a photonic gap in periodic dielectric structures*, Phys. Rev. Lett. 65, 3152 (1990).
 - L. Li, *Use of Fourier series in the analysis of discontinuous periodic structures*, J. Opt. Soc. Am. A 13, 1870 (1996).
 - S. G. Johnson, J. D. Joannopoulos, *Block-iterative frequency-domain methods for Maxwell's equations in a planewave basis*, Opt. Express 8, 173 (2001) (MPB).
+- L. Li, *Formulation and comparison of two recursive matrix algorithms for modeling layered diffraction gratings*, J. Opt. Soc. Am. A 13, 1024 (1996).
+- M. G. Moharam, E. B. Grann, D. A. Pommet, T. K. Gaylord, *Formulation for stable and efficient implementation of the rigorous coupled-wave analysis*, J. Opt. Soc. Am. A 12, 1068 (1995).
+- R. C. Rumpf, *Improved formulation of scattering matrices for semi-analytical methods that is consistent with convention*, PIER B 35, 241 (2011).

@@ -6,3 +6,5 @@ scipy
 -e packages/photonics-pwe
 -e packages/ukernel-photonics
 -e packages/ukernel-pwe
+-e packages/photonics-rcwa
+-e packages/ukernel-rcwa

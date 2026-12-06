@@ -4,3 +4,4 @@ httpx
 ruff
 matplotlib
 playwright
+grcwa

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "ukernel-rcwa"
+version = "0.1.0"
+description = "µKernel leaf: 1D RCWA grating and multilayer explorer (spectra, diffraction orders, internal fields)"
+requires-python = ">=3.11"
+dependencies = ["ukernel>=1.0,<2", "ukernel-photonics", "photonics-rcwa", "photonics-materials"]
+[project.entry-points."ukernel.modules"]
+rcwa = "uk_rcwa:module"
+[tool.setuptools.package-data]
+uk_rcwa = ["static/*", "static/**/*", "presets.json"]
